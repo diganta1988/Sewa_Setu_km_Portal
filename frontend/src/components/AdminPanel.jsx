@@ -15,7 +15,7 @@ export default function AdminPanel({ isOpen, onClose }) {
 
   const handleLogin = async (username, password) => {
     try {
-      const res = await fetch(`${API_URL}/api/admin/login`, {
+      const res = await fetch(`${API_URL}/admin/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
@@ -40,7 +40,7 @@ export default function AdminPanel({ isOpen, onClose }) {
 
   const handleRegister = async (username, email, password, confirmPassword) => {
     try {
-      const res = await fetch(`${API_URL}/api/admin/register`, {
+      const res = await fetch(`${API_URL}/admin/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, email, password, confirmPassword })

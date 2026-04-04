@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
-import { API_URL } from '../config/api';
+import { API_URL, ASSET_URL } from '../config/api';
 
 function parseContent(content) {
   const lines = content.split('\n');
@@ -48,7 +48,7 @@ export default function AboutUsContent() {
   const fetchAbout = async () => {
     setLoading(true);
     try {
-      const response = await axios.get(`${API_URL}/api/about`);
+      const response = await axios.get(`${API_URL}/about`);
       if (response.data.ok) {
         setAbout(response.data.about);
       }
@@ -127,7 +127,7 @@ export default function AboutUsContent() {
         {about.image_url && (
           <div className="w-full lg:w-80">
             <img
-              src={`${API_URL}${about.image_url}`}
+              src={`${ASSET_URL}${about.image_url}`}
               alt="About us"
               className="w-full h-64 object-cover rounded-xl border border-amber-200"
             />

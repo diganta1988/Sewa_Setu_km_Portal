@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { API_URL } from '../config/api';
+import { API_URL, ASSET_URL } from '../config/api';
 
 export default function ArticleGallery({ isLoggedIn }) {
   const [articles, setArticles] = useState([]);
@@ -13,7 +13,7 @@ export default function ArticleGallery({ isLoggedIn }) {
   const fetchArticles = async () => {
     try {
       setLoading(true);
-      const res = await fetch(`${API_URL}/api/articles`);
+      const res = await fetch(`${API_URL}/articles`);
       const data = await res.json();
       if (data.ok) {
         setArticles(data.articles);
@@ -44,7 +44,7 @@ export default function ArticleGallery({ isLoggedIn }) {
           key={article.id}
           className="relative group overflow-hidden rounded-xl h-80 shadow-lg hover:shadow-xl transition-shadow duration-300"
           style={{
-            backgroundImage: article.image_url ? `url('${API_URL}${article.image_url}')` : 'url(https://via.placeholder.com/600x400?text=No+Image)',
+            backgroundImage: article.image_url ? `url('${ASSET_URL}${article.image_url}')` : 'url(https://via.placeholder.com/600x400?text=No+Image)',
             backgroundSize: 'cover',
             backgroundPosition: 'center'
           }}

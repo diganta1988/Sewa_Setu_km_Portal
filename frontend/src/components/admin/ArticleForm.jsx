@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { API_URL } from '../../config/api';
+import { API_URL, ASSET_URL } from '../../config/api';
 
 export default function ArticleForm({ editingId, article, onClose }) {
   const [title, setTitle] = useState('');
@@ -16,7 +16,7 @@ export default function ArticleForm({ editingId, article, onClose }) {
       setDescription(article.description);
       setLink(article.link);
       if (article.image_url) {
-        setPreviewImage(`${API_URL}${article.image_url}`);
+        setPreviewImage(`${ASSET_URL}${article.image_url}`);
       }
     }
   }, [article]);
@@ -55,7 +55,7 @@ export default function ArticleForm({ editingId, article, onClose }) {
 
       const token = localStorage.getItem('token');
       const method = editingId ? 'PUT' : 'POST';
-      const url = editingId ? `${API_URL}/api/articles/${editingId}` : `${API_URL}/api/articles`;
+      const url = editingId ? `${API_URL}/articles/${editingId}` : `${API_URL}/articles`;
 
       const res = await fetch(url, {
         method,

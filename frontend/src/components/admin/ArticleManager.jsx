@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import ArticleForm from './ArticleForm';
-import { API_URL } from '../../config/api';
+import { API_URL, ASSET_URL } from '../../config/api';
 
 export default function ArticleManager() {
   const [articles, setArticles] = useState([]);
@@ -15,7 +15,7 @@ export default function ArticleManager() {
   const fetchArticles = async () => {
     try {
       setLoading(true);
-      const res = await fetch(`${API_URL}/api/articles`);
+      const res = await fetch(`${API_URL}/articles`);
       const data = await res.json();
       if (data.ok) {
         setArticles(data.articles);
@@ -32,7 +32,7 @@ export default function ArticleManager() {
 
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`${API_URL}/api/articles/${id}`, {
+      const res = await fetch(`${API_URL}/articles/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -94,7 +94,7 @@ export default function ArticleManager() {
                   <td className="border p-3 text-center">
                     {article.image_url ? (
                       <img
-                        src={`${API_URL}${article.image_url}`}
+                        src={`${ASSET_URL}${article.image_url}`}
                         alt={article.title}
                         className="h-12 w-12 object-cover rounded mx-auto"
                       />

@@ -3,7 +3,7 @@ import axios from 'axios';
 import Navigation from './Navigation';
 import AboutUsContent from './AboutUsContent';
 import { useNavigate } from 'react-router-dom';
-import { API_URL } from '../config/api';
+import { API_URL, ASSET_URL } from '../config/api';
 
 export default function TabPage({ tabId, tabTitle, navigationTabs }) {
   const [documents, setDocuments] = useState([]);
@@ -22,7 +22,7 @@ export default function TabPage({ tabId, tabTitle, navigationTabs }) {
   const fetchDocuments = async () => {
     setLoading(true);
     try {
-      const response = await axios.get(`${API_URL}/api/documents/${tabId}`);
+      const response = await axios.get(`${API_URL}/documents/${tabId}`);
       setDocuments(response.data.documents || []);
     } catch (error) {
       console.error('Failed to fetch documents:', error);
@@ -134,7 +134,7 @@ export default function TabPage({ tabId, tabTitle, navigationTabs }) {
                               </td>
                               <td className="px-6 py-4 text-right">
                                 <a
-                                  href={`${API_URL}${doc.file_path}`}
+                                  href={`${ASSET_URL}${doc.file_path}`}
                                   download
                                   className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded transition"
                                 >

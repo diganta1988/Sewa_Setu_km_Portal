@@ -20,7 +20,7 @@ function App() {
 
   const fetchNavigation = async () => {
     try {
-      const res = await fetch(`${API_URL}/api/navigation`);
+      const res = await fetch(`${API_URL}/navigation`);
       const data = await res.json();
       if (data.ok && data.tabs) {
         setNavigationTabs(data.tabs);

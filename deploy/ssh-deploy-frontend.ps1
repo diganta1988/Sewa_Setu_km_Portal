@@ -43,7 +43,7 @@ cd "$FRONTEND_DIR"
 npm ci
 
 cat > .env.production <<EOF
-VITE_API_URL=http://192.168.20.94:5000
+VITE_API_URL=/api
 EOF
 
 npm run build

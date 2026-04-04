@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navigation from './Navigation';
-import { API_URL } from '../config/api';
+import { API_URL, ASSET_URL } from '../config/api';
 
 export default function SuccessStoriesPage({ navigationTabs }) {
   const navigate = useNavigate();
@@ -15,7 +15,7 @@ export default function SuccessStoriesPage({ navigationTabs }) {
   const fetchStories = async () => {
     try {
       setLoading(true);
-      const res = await fetch(`${API_URL}/api/articles`);
+      const res = await fetch(`${API_URL}/articles`);
       const data = await res.json();
       if (data.ok) {
         setStories(data.articles);
@@ -88,7 +88,7 @@ export default function SuccessStoriesPage({ navigationTabs }) {
               >
                 {story.image_url && (
                   <img
-                    src={`${API_URL}${story.image_url}`}
+                    src={`${ASSET_URL}${story.image_url}`}
                     alt={story.title}
                     className="w-full h-48 object-cover"
                   />

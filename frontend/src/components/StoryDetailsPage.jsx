@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { API_URL } from '../config/api';
+import { API_URL, ASSET_URL } from '../config/api';
 
 export default function StoryDetailsPage() {
   const { storyId } = useParams();
@@ -17,7 +17,7 @@ export default function StoryDetailsPage() {
     try {
       setLoading(true);
       setError('');
-      const res = await fetch(`${API_URL}/api/articles/${storyId}`);
+      const res = await fetch(`${API_URL}/articles/${storyId}`);
       const data = await res.json();
 
       if (!res.ok || !data.ok) {
@@ -65,7 +65,7 @@ export default function StoryDetailsPage() {
   const displayTitle = article.title?.toLowerCase().startsWith('success story')
     ? article.title
     : `Success Story: ${article.title}`;
-  const imageUrl = article.image_url ? `${API_URL}${article.image_url}` : null;
+  const imageUrl = article.image_url ? `${ASSET_URL}${article.image_url}` : null;
 
   return (
     <div className="min-h-screen bg-gray-100">

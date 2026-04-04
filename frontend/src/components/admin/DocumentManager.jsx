@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import { API_URL } from '../../config/api';
+import { API_URL, ASSET_URL } from '../../config/api';
 
 export default function DocumentManager({ token }) {
   const [tabs, setTabs] = useState([]);
@@ -25,7 +25,7 @@ export default function DocumentManager({ token }) {
 
   const fetchTabs = async () => {
     try {
-      const response = await axios.get(`${API_URL}/api/navigation`);
+      const response = await axios.get(`${API_URL}/navigation`);
       const allTabs = response.data.tabs || [];
       const allowedTabs = allTabs.filter((tab) => tab.title !== 'About Us');
       setTabs(allowedTabs);
@@ -39,7 +39,7 @@ export default function DocumentManager({ token }) {
 
   const fetchDocuments = async (tabId) => {
     try {
-      const response = await axios.get(`${API_URL}/api/documents/${tabId}`);
+      const response = await axios.get(`${API_URL}/documents/${tabId}`);
       setDocuments(response.data.documents || []);
     } catch (error) {
       console.error('Failed to fetch documents:', error);
@@ -70,7 +70,7 @@ export default function DocumentManager({ token }) {
 
     try {
       await axios.post(
-        `${API_URL}/api/documents/upload/${selectedTab}`,
+        `${API_URL}/documents/upload/${selectedTab}`,
         formData,
         {
           headers: {
@@ -96,7 +96,7 @@ export default function DocumentManager({ token }) {
     if (!confirm('Are you sure you want to delete this document?')) return;
 
     try {
-      await axios.delete(`${API_URL}/api/documents/${docId}`, {
+      await axios.delete(`${API_URL}/documents/${docId}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       alert('Document deleted successfully');
@@ -215,7 +215,7 @@ export default function DocumentManager({ token }) {
                       <tr key={doc.id} className="hover:bg-gray-50">
                         <td className="border border-gray-300 px-4 py-2">
                           <a
-                            href={`${API_URL}${doc.file_path}`}
+                            href={`${ASSET_URL}${doc.file_path}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-blue-600 hover:underline"

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { API_URL } from '../../config/api';
+import { API_URL, ASSET_URL } from '../../config/api';
 
 const TEMPLATE_CONTENT = `### Policy Implementation
 - To carry out activities aligned with IT-related policies under the guidance of the Information Technology Department and State Government directives.
@@ -50,7 +50,7 @@ export default function AboutManager({ token }) {
 
   const fetchAbout = async () => {
     try {
-      const response = await axios.get(`${API_URL}/api/about`);
+      const response = await axios.get(`${API_URL}/about`);
       if (response.data.ok && response.data.about) {
         const about = response.data.about;
         setForm({
@@ -59,7 +59,7 @@ export default function AboutManager({ token }) {
           content: about.content || ''
         });
         if (about.image_url) {
-          setImagePreview(`${API_URL}${about.image_url}`);
+          setImagePreview(`${ASSET_URL}${about.image_url}`);
         }
       }
     } catch (error) {
@@ -100,7 +100,7 @@ export default function AboutManager({ token }) {
     }
 
     try {
-      const response = await axios.post(`${API_URL}/api/about`, formData, {
+      const response = await axios.post(`${API_URL}/about`, formData, {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'multipart/form-data'
@@ -111,7 +111,7 @@ export default function AboutManager({ token }) {
         setMessage('✅ About Us updated successfully');
         setTimeout(() => setMessage(''), 3000);
         if (response.data.about.image_url) {
-          setImagePreview(`${API_URL}${response.data.about.image_url}`);
+          setImagePreview(`${ASSET_URL}${response.data.about.image_url}`);
         }
       } else {
         setMessage('❌ Failed to update About Us');

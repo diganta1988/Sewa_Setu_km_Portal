@@ -15,7 +15,7 @@ export default function NavigationManager() {
   const fetchTabs = async () => {
     try {
       setLoading(true);
-      const res = await fetch(`${API_URL}/api/navigation`);
+      const res = await fetch(`${API_URL}/navigation`);
       const data = await res.json();
       if (data.ok) {
         setTabs(data.tabs);
@@ -37,7 +37,7 @@ export default function NavigationManager() {
 
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`${API_URL}/api/navigation`, {
+      const res = await fetch(`${API_URL}/navigation`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -67,7 +67,7 @@ export default function NavigationManager() {
 
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`${API_URL}/api/navigation/${id}`, {
+      const res = await fetch(`${API_URL}/navigation/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
